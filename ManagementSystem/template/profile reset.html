@@ -1,0 +1,41 @@
+{% extends 'student base.html' %}
+
+{% block content %}
+
+       <!--- edit students --->
+              <div id="profilereset" class="col-lg-12 grid-margin stretch-card ">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Update Details</h4>
+                    <form id="student" method="post" action="{% url 'studentapp:profile-reset' %}" enctype="multipart/form-data" class="forms-sample">
+                      {% csrf_token %}
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">First name</label>
+                        <input type="text" name="first_name" class="form-control" id="exampleInputUsername1" placeholder="First name" value="{{user.first_name}}">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">Last name</label>
+                        <input type="text" name="last_name" class="form-control" id="exampleInputUsername1" placeholder="last name" value="{{user.last_name}}">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">Username</label>
+                        <input type="text" name="username" class="form-control" id="exampleInputUsername1" placeholder="Username" value="{{user.username}}">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputEmail1">Email address</label>
+                        <input type="email" name="email" class="form-control" id="exampleInputEmail1" placeholder="Email" value="{{user.email}}">
+                      </div>
+                      <div class="form-group">
+                            <label  for="exampleInputEmail1">Profile Image</label>
+                            <input type="file" name="profile_image" placeholder="profile image" required>
+                        </div>
+
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <a class="btn btn-light"  href="{% url 'studentapp:student-dash' %}">Cancel</a>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+
+{% endblock  %}

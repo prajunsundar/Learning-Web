@@ -1,0 +1,77 @@
+{% extends 'student base.html' %}
+
+{% block content %}
+<div class="text-center" style="font-size:20px; font-weight:bold; color:red;">
+  Time Left: <span id="timer">00:00</span>
+</div>
+              <!-- add quiz form -->
+              <div id="attemptquiz" class=" col-12 grid-margin stretch-card" >
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Attempt Quiz</h4>
+                    <form id="quiz-form" method="post" action="" class="forms-sample">
+                      {% csrf_token %}
+                      <div>
+                             {% for question in questions %}
+                          <div class="question-container">
+                              <h4>{{ forloop.counter }}. {{ question.text }}</h4>
+                              {% for choice in question.choices.all %}
+                              <div class="form-check">
+                                  <input class="form-check-input" type="radio"
+                           name="question_{{ question.id }}"
+                           id="choice_{{ choice.id }}"
+                           value="{{ choice.id }}">
+                                  <label class="form-check-label" for="choice_{{ choice.id }}">
+                        {{ choice.text }}
+                                  </label>
+                              </div>
+                              {% endfor %}
+                          </div>
+                          <hr>
+                          {% endfor %}
+
+                      </div>
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+
+<script>
+  // Get duration from Django model (minutes → seconds)
+  let duration = {{ quiz.duration_minutes|default:0 }} * 60;
+
+  function startTimer() {
+    let timerDisplay = document.getElementById("timer");
+
+    let interval = setInterval(function() {
+      let minutes = Math.floor(duration / 60);
+      let seconds = duration % 60;
+
+      // Format with leading zeros
+      seconds = seconds < 10 ? "0" + seconds : seconds;
+      minutes = minutes < 10 ? "0" + minutes : minutes;
+
+      timerDisplay.textContent = minutes + ":" + seconds;
+
+      // Auto-submit when time is up
+      if (duration <= 0) {
+        clearInterval(interval);
+        document.getElementById("quiz-form").submit();
+      }
+
+      duration--; // countdown
+    }, 1000);
+  }
+
+  startTimer();
+</script>
+
+
+
+
+
+{% endblock %}
+
+

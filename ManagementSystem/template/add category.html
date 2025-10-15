@@ -1,0 +1,22 @@
+{% extends 'admin base.html' %}
+
+{% block content %}
+<!-- course form -->
+              <div id="newcourse" class="col-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Add New Category</h4>
+                    <form method="post" action="{% url 'adminapp:add-category' %}"  class="forms-sample">
+                      {% csrf_token %}
+                      <div class="form-group">
+                        <label for="exampleInputName1">Category Name</label>
+                        <input type="text" name="name" class="form-control" id="exampleInputName1" placeholder="Category" required>
+                      </div>
+                      <a type="button" class="btn btn-warning mr-2" href="{% url 'adminapp:admin-dash' %}">Cancel</a>
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+{% endblock %}

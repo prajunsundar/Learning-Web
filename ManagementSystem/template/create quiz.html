@@ -1,0 +1,86 @@
+{% extends 'instructor base.html' %}
+
+{% block content %}
+
+              <!-- add quiz form -->
+              <div id="newquiz" class=" col-12 grid-margin stretch-card" >
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Upload Quiz</h4>
+                    <form method="post" action="{% url 'teacherapp:add-quiz' %}" class="forms-sample">
+                      {% csrf_token %}
+
+                      <div class="form-group">
+                        <label>Choose Course</label>
+                        <select type="text" name="course" class="form-control"  required>
+                          <option value="">Choose</option>
+                          {% for c in course %}
+                          <option value="{{c.id}}">{{c.title}}</option>
+                          {% endfor %}
+                        </select>
+                      </div>
+
+                      <div class="form-group">
+                        <label>Module Name</label>
+                        <input type="text" name="module" class="form-control" required>
+                      </div>
+                       <div class="form-group">
+                        <label>Duration</label>
+                        <input type="number" name="duration_minutes" min="5" class="form-control" required>
+                      </div>
+                       <div class="form-group">
+                        <label>Allow Retry?</label>
+                        <input type="checkbox" name="allow_retry" >
+                      </div>
+
+
+                      <div id="questions-container"></div>
+                      <button type="button" onclick="addQuestion()" class="btn btn-secondary mr-2">+ Add Question</button><br><br>
+
+                      <a type="button" class="btn btn-warning mr-2"  href="{% url 'teacherapp:teacher-dash' %}" >Cancel</a>
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+
+
+
+<script>
+let qIndex = 0;
+
+function addQuestion() {
+    let container = document.getElementById("questions-container");
+    let questionHtml = `
+      <div class="question-block" style="margin-bottom:20px;">
+        <label>Question:</label>
+        <input type="text" name="questions[]" class="form-control" required><br>
+
+        <div id="choices-${qIndex}">
+          <label>Choices:</label><br>
+          <input type="text" name="choices_${qIndex}[]" required>
+          <input type="radio" name="correct_choice_${qIndex}" value="0"> Correct<br>
+
+          <input type="text" name="choices_${qIndex}[]" required>
+          <input type="radio" name="correct_choice_${qIndex}" value="1"> Correct<br>
+        </div>
+        <button type="button" onclick="addChoice(${qIndex})" class="btn btn-secondary mt-2">+ Add Choice</button>
+      </div>
+    `;
+    container.insertAdjacentHTML("beforeend", questionHtml);
+    qIndex++;
+}
+
+function addChoice(qIdx) {
+    let container = document.getElementById(`choices-${qIdx}`);
+    let choiceCount = container.querySelectorAll("input[type='text']").length;
+    container.insertAdjacentHTML("beforeend", `
+        <input type="text" name="choices_${qIdx}[]" required>
+        <input type="radio" name="correct_choice_${qIdx}" value="${choiceCount}"> Correct<br>
+    `);
+}
+</script>
+
+
+{% endblock %}

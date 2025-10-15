@@ -1,0 +1,31 @@
+{% extends 'admin base.html' %}
+
+{% block content %}
+
+
+
+
+              <div id="resetinstructor" class="col-lg-12 grid-margin stretch-card" >
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Reset Password</h4>
+                    <form id="resetinstructor" method="post" action="" class="forms-sample">
+                      {% csrf_token %}
+                      <div class="form-group">
+                        <label for="exampleInputPassword1">Password</label>
+                        <input type="password" name="password1" class="form-control" id="exampleInputPassword1" placeholder="Password">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputConfirmPassword1">Confirm Password</label>
+                        <input type="password" name="password2" class="form-control" id="exampleInputConfirmPassword1" placeholder="Password">
+                      </div>
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <a class="btn btn-light"  href="{% url 'adminapp:admin-dash' %}">Cancel</a>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+
+
+{% endblock  %}

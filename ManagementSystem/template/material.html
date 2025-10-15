@@ -1,0 +1,90 @@
+{% extends 'student base.html' %}
+
+{% block content %}
+
+
+
+
+
+ <!--- teacher single materials --->
+              <div id="material" class=" col-lg-12 grid-margin stretch-card " >
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">All Material</h4>
+
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th> Course </th>
+                          <th> Module </th>
+                          <th> Material </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      {% for content in content %}
+                        <tr>
+                          <td>{{content.course.title}}</td>
+                          <td> {{content.module}} </td>
+                          <td>
+                            {% if content.content_type == 'video' %}
+                           <video id="courseVideo" width="600" style="width:200px;" controls>
+                             <source src="{{ content.file.url }}" type="video/mp4">
+                           </video>
+
+<script>
+const video = document.getElementById('courseVideo');
+
+video.addEventListener('timeupdate', function() {
+    const percentage = (video.currentTime / video.duration) * 100;
+
+    // Only update every 10 seconds to reduce API calls
+    if (Math.floor(video.currentTime) % 10 === 0) {
+        fetch("{% url 'studentapp:update_progress' content.id %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": "{{ csrf_token }}",
+            },
+            body: JSON.stringify({ "percentage": percentage })
+        });
+    }
+});
+
+video.addEventListener('ended', function() {
+    fetch("{% url 'studentapp:update_progress' content.id %}", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{ csrf_token }}"
+        },
+        body: JSON.stringify({ "percentage": 100 })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === "success"){
+            progressBar.style.width = data.course_percentage + "%";
+            progressBar.innerText = data.course_percentage + "%";
+        }
+    });
+});
+</script>
+                            {% elif content.content_type == 'pdf' or content.content_type == 'ppt' %}
+                            <a class="btn btn-success" href="{{content.file.url}}">{{content.file.name}}<i class="fa-solid fa-download"></i></a>
+                          </td>
+                            {% endif %}
+                          {% empty %}
+                          <td class="text-center" colspan="6">No materials Yet</td>
+                        </tr>
+                      {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+
+
+
+
+
+{% endblock  %}

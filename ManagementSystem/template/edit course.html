@@ -1,0 +1,41 @@
+{% extends 'instructor base.html' %}
+
+{% block content %}
+<!-- edit course form -->
+              <div id="editcourse" class=" col-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Edit Course Details</h4>
+                    <form id="editcourseform" method="post" enctype="multipart/form-data" class="forms-sample">
+                      {% csrf_token %}
+                      <div class="form-group">
+                        <label for="exampleInputName1">Title</label>
+                        <input type="text" name="title" class="form-control" id="coursetitle" placeholder="Title" value="{{course.title}}">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputEmail3">Category</label>
+                        <select typeof="text" name="category" class="form-control" id="exampleInputEmail3" placeholder="Category" required>
+                          <option value="" disabled>{{course.category}} </option>
+                          {% for cat in cat %}
+                          <option value="{{cat.id}}">{{cat}}</option>
+                          {% endfor %}
+                        </select>
+
+                      </div>
+                      <div class="form-group">
+                        <label>Upload Thumbnail</label>
+                        <input type="file" name="thumbnail" class="form-control file-upload-info" id="coursethumbnail" placeholder="Upload Image" value="{{course.thumbnail.filename}}" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleTextarea1">Description</label>
+                        <textarea typeof="text" name="description" class="form-control" id="coursedescription" rows="4" maxlength="100">{{course.description}}</textarea>
+                      </div>
+                      <a type="button" class="btn btn-warning mr-2" href="{% url 'teacherapp:teacher-dash' %}" >Cancel</a>
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+
+{% endblock %}

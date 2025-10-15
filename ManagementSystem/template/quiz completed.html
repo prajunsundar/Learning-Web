@@ -1,0 +1,43 @@
+{% extends 'instructor base.html' %}
+
+{% block content %}
+
+              <!--- quiz complted --->
+              <div id="quizsubmit" class=" col-lg-12 grid-margin stretch-card">
+                <div class="card" >
+                  <div class="card-body">
+                    <h4 class="card-title">Quiz Submited Students</h4>
+
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th> Full name </th>
+                          <th> Email </th>
+                          <th> Course </th>
+                          <th> Module </th>
+                          <th> Quiz Score </th>
+                          <th> Date </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      {% for a in attempt %}
+                        <tr>
+                          <td> {{a.student.student.get_full_name}} </td>
+                          <td>{{a.student.student.email}}</td>
+                          <td>{{a.quiz.course.title}}</td>
+                          <td>{{a.quiz.module}}</td>
+                          <th> {{a.score}}/{{a.quiz.total_question}} </th>
+                          <th> {{a.attempted_at}} </th>
+                          {% empty %}
+                          <td class="text-center" colspan="5">admission is still going</td>
+                        </tr>
+                      {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+
+                </div>
+              </div>
+
+
+{% endblock %}

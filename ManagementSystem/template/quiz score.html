@@ -1,0 +1,38 @@
+{% extends 'student base.html' %}
+
+{% block content %}
+
+
+              <!--- teacher single quiz --->
+              <div id="quiz" class="col-lg-12 grid-margin stretch-card">
+                <div class="card" >
+                  <div class="card-body">
+                    <h4 class="card-title"> Quiz Results</h4>
+
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th> Course </th>
+                          <th> Module </th>
+                            <th>Attempted On</th>
+                          <th>score </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      {% for s in student %}
+                        <tr>
+                          <td>{{s.quiz.course.title}}</td>
+                          <td>{{s.quiz.module}}</td>
+                          <td>{{s.attempted_at}} </td>
+                          <td>{{s.score}}/{{s.quiz.total_question}}</td>
+                          {% empty %}
+                          <td class="text-center" colspan="6">No quizzes Yet</td>
+                        </tr>
+                      {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+{% endblock  %}

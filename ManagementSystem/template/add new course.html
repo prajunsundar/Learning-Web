@@ -1,0 +1,40 @@
+{% extends 'instructor base.html' %}
+
+{% block content %}
+<!-- course form -->
+              <div id="newcourse" class="col-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Add New Course</h4>
+                    <form method="post" action="{% url 'teacherapp:add-course' %}" enctype="multipart/form-data" class="forms-sample">
+                      {% csrf_token %}
+                      <div class="form-group">
+                        <label for="exampleInputName1">Title</label>
+                        <input type="text" name="title" class="form-control" id="exampleInputName1" placeholder="Title" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputEmail3">Category</label>
+                        <select typeof="text" name="category" class="form-control" id="exampleInputEmail3" placeholder="Category" required>
+                          <option value="">Choose</option>
+                          {% for cat in cat %}
+                          <option value="{{cat.id}}">{{cat}}</option>
+                          {% endfor %}
+                        </select>
+
+                      </div>
+                      <div class="form-group">
+                        <label>Upload Thumbnail</label>
+                        <input type="file" name="thumbnail" class="form-control file-upload-info"  placeholder="Upload Image" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleTextarea1">Description</label>
+                        <textarea name="description" class="form-control" id="exampleTextarea1" rows="4" maxlength="100" required></textarea>
+                      </div>
+                      <a type="button" class="btn btn-warning mr-2" href="{% url 'teacherapp:teacher-dash' %}">Cancel</a>
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+{% endblock %}

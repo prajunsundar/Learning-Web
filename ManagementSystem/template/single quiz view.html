@@ -1,0 +1,54 @@
+
+
+
+{% extends 'admin base.html' %}
+
+{% block content %}
+
+
+
+              <!---   quiz view--->
+              <div id="quizviews" class=" col-md-lg-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Update Details</h4>
+                    <form id="quiz view" method="" action="" class="forms-sample">
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">Allow Retry</label>
+                        <input type="text" name="first_name" class="form-control" id="exampleInputUsername1" value="{% if quiz.allow_retry %}Yes{% else %}No{% endif %}" disabled>
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">Question</label>
+                        <ul class="list-group">
+                          {% for question in quiz.questions.all %}
+                          <li class="list-group-item">
+                            <strong>{{ forloop.counter }}. {{ question.text }}</strong>
+                            <ul class="mt-2">
+                              {% for choice in question.choices.all %}
+                              <li class="{% if choice.is_correct %}text-success fw-bold{% endif %}">
+                                {{ choice.text }}
+                                {% if choice.is_correct %}
+                                ✅
+                                {% endif %}
+                              </li>
+                              {% endfor %}
+                            </ul>
+                          </li>
+                          {% empty %}
+                          <li class="list-group-item text-muted">No questions added yet.</li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                      <a class="btn btn-light" href="{% url 'adminapp:quiz-view' quiz.course.instructor.teacher.id %}">back</a>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+
+
+
+{% endblock  %}
+
+
+

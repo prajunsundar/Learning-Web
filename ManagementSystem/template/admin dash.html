@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Admin</title>
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="{% static 'assets/vendors/mdi/css/materialdesignicons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/flag-icon-css/css/flag-icon.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/vendors/css/vendor.bundle.base.css' %}">
+    <!-- endinject -->
+    <!-- Plugin css for this page -->
+    <link rel="stylesheet" href="{% static 'assets/vendors/font-awesome/css/font-awesome.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.css' %}">
+    <!-- End plugin css for this page -->
+    <!-- inject:css -->
+    <!-- endinject -->
+    <!-- Layout styles -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <!-- End layout styles -->
+    <link rel="shortcut icon" href="{% static 'assets/images/favicon.png' %}" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </head>
+  <body>
+    <div class="container-scroller">
+      <!-- partial:partials/_navbar.html -->
+      <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+        <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+<!--          <a class="navbar-brand brand-logo" href="index.html"><img src="{% static 'assets/images/logo.svg' %}" alt="logo" /></a>-->
+<!--          <a class="navbar-brand brand-logo-mini" href="index.html"><img src="{% static 'assets/images/logo-mini.svg' %}" alt="logo" /></a>-->
+        </div>
+        <div class="navbar-menu-wrapper d-flex align-items-stretch">
+          <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+            <span class="mdi mdi-menu"></span>
+          </button>
+
+          <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item nav-profile dropdown">
+              <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-toggle="dropdown" aria-expanded="false">
+                <div class="nav-profile-img">
+                  <img src="{% static 'assets/images/faces/face28.png' %}" alt="image">
+                </div>
+                <div class="nav-profile-text">
+                  <p class="mb-1 text-black"></p>
+                </div>
+              </a>
+              <div class="dropdown-menu navbar-dropdown dropdown-menu-right p-0 border-0 font-size-sm" aria-labelledby="profileDropdown" data-x-placement="bottom-end">
+                <div class="p-3 text-center bg-primary">
+                  <img class="img-avatar img-avatar48 img-avatar-thumb" src="{% static 'assets/images/faces/face28.png' %}" alt="">
+                </div>
+                <div class="p-2">
+                  <h5 class="dropdown-header text-uppercase pl-2 text-dark">{{request.user.username}}</h5>
+                  <div role="separator" class="dropdown-divider"></div>
+                  <a class="dropdown-item py-1 d-flex align-items-center justify-content-between" href="{% url 'userapp:logout' %}">
+                    <span>Log Out</span>
+                    <i class="mdi mdi-logout ml-1"></i>
+                  </a>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+            <span class="mdi mdi-menu"></span>
+          </button>
+           </div>
+      </nav>
+      <!-- partial -->
+      <div class="container-fluid page-body-wrapper">
+        <!-- partial:partials/_sidebar.html -->
+        <nav class="sidebar sidebar-offcanvas" id="sidebar">
+          <ul class="nav">
+            <li class="nav-item nav-category">Main</li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'adminapp:admin-dash' %}">
+                <span class="icon-bg"><i class="mdi mdi-cube menu-icon"></i></span>
+                <span class="menu-title">Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="collapse" href="#auth" aria-expanded="false" aria-controls="auth">
+
+                <span class="menu-title">Members</span>
+                <i class="menu-arrow"></i>
+              </a>
+              <div class="collapse" id="auth">
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item"> <a class="nav-link" href="{% url 'adminapp:admin-teacher' %}" > Instructors </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="{% url 'adminapp:admin-student' %}"> Students </a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="collapse" href="#cat" aria-expanded="false" aria-controls="cat">
+                <span class="menu-title">Course Category</span>
+                <i class="menu-arrow"></i>
+              </a>
+              <div class="collapse" id="cat">
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item"> <a class="nav-link" href="{% url 'adminapp:all-category' %}" > All Category </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="{% url 'adminapp:add-category' %}"> Add Category </a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'adminapp:admin-course' %}" >
+                <span class="menu-title">All Courses</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="collapse" href="#content" aria-expanded="false" aria-controls="content">
+                <span class="menu-title">All Content</span>
+                <i class="menu-arrow"></i>
+              </a>
+              <div class="collapse" id="content">
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item"> <a class="nav-link" href="{% url 'adminapp:admin-material-view' %}" > Materials </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="{% url 'adminapp:admin-quiz-view' %}"> Quiz </a></li>
+                </ul>
+              </div>
+            </li>
+
+          </ul>
+        </nav>
+
+
+          <div class="main-panel">
+            <div class="content-wrapper">
+              <div class="page-header">
+
+              </div>
+            <div class="row" >
+<h2>📊 Dashboard</h2>
+<ul>
+    <li>Total Courses: {{ num_courses }}</li>
+    <li>Total Users: {{ num_users }}</li>
+    <li>Total Quizzes: {{ num_quizzes }}</li>
+</ul>
+
+<hr>
+              <br>
+
+<h3>🏆 Top Performing Students</h3>
+<canvas id="studentChart" width="400" height="200"></canvas>
+
+<h3>⭐ Popular Courses</h3>
+<canvas id="courseChart" width="400" height="200"></canvas>
+
+
+
+            </div>
+          </div>
+
+          <!-- content-wrapper ends -->
+          <!-- partial:partials/_footer.html -->
+
+          <!-- partial -->
+        </div>
+        <!-- main-panel ends -->
+      </div>
+         <!-- page-body-wrapper ends -->
+    </div>
+    <!-- container-scroller -->
+<!-- plugins:js -->
+    <script src="{% static 'assets/vendors/js/vendor.bundle.base.js' %}"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <script src="{% static 'assets/vendors/chart.js/Chart.min.js' %}"></script>
+    <script src="{% static 'assets/vendors/jquery-circle-progress/js/circle-progress.min.js' %}"></script>
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="{% static 'assets/js/off-canvas.js' %}"></script>
+    <script src="{% static 'assets/js/hoverable-collapse.js' %}"></script>
+    <script src="{% static 'assets/js/misc.js' %}"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page -->
+    <script src="{% static 'assets/js/dashboard.js' %}"></script>
+    <!-- End custom js for this page -->
+{% if messages %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        {% for message in messages %}
+            Swal.fire({
+                icon: "{% if message.tags %}{{ message.tags }}{% else %}info{% endif %}",
+                title: "{{ message|escapejs }}",
+                showConfirmButton: false,
+                timer: 3000
+            });
+        {% endfor %}
+    });
+</script>
+{% endif %}
+
+
+
+<script>
+    // Student Chart
+    const studentCtx = document.getElementById('studentChart').getContext('2d');
+    new Chart(studentCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ student_names|safe }},
+            datasets: [{
+                label: 'Total Score',
+                data: {{ student_scores|safe }},
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+    // Course Chart
+    const courseCtx = document.getElementById('courseChart').getContext('2d');
+    new Chart(courseCtx, {
+        type: 'pie',
+        data: {
+            labels: {{ course_titles|safe }},
+            datasets: [{
+                label: 'Students Enrolled',
+                data: {{ course_counts|safe }},
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
+
+
+
+    new Chart(studentCtx, {
+    type: 'bar',
+    data: {
+        labels: {{ student_names|safe }},
+        datasets: [{
+            label: 'Total Score',
+            data: {{ student_scores|safe }},
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.6)',
+                'rgba(54, 162, 235, 0.6)',
+                'rgba(255, 206, 86, 0.6)',
+                'rgba(75, 192, 192, 0.6)',
+                'rgba(153, 102, 255, 0.6)'
+            ],
+            borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(153, 102, 255, 1)'
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true } }
+    }
+});
+
+// Course Chart (Pie)
+new Chart(courseCtx, {
+    type: 'pie',
+    data: {
+        labels: {{ course_titles|safe }},
+        datasets: [{
+            label: 'Students Enrolled',
+            data: {{ course_counts|safe }},
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.6)',
+                'rgba(54, 162, 235, 0.6)',
+                'rgba(255, 206, 86, 0.6)',
+                'rgba(75, 192, 192, 0.6)',
+                'rgba(153, 102, 255, 0.6)',
+                'rgba(255, 159, 64, 0.6)'
+            ],
+            borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(153, 102, 255, 1)',
+                'rgba(255, 159, 64, 1)'
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+</script>
+
+
+  <script>
+$('#editinstructor').on('show.bs.modal', function (event) {
+    var button = $(event.relatedTarget);   // the clicked <a>
+    var userId = button.data('instructor-id');   // get user id
+
+    var form = $('#instructor');
+
+    // Build URL using Django reverse pattern — base URL comes from Jinja
+    form.attr('action', "{% url 'adminapp:edit-instructor' 0 %}".replace("0", userId));
+});
+  </script>
+
+
+  <script>
+$('#editstudent').on('show.bs.modal', function (event) {
+    var button = $(event.relatedTarget);   // the clicked <a>
+    var userId = button.data('student-id');   // get user id
+
+    var form = $('#student');
+
+    // Build URL using Django reverse pattern — base URL comes from Jinja
+    form.attr('action', "{% url 'adminapp:edit-student' 0 %}".replace("0", userId));
+});
+  </script>
+
+
+  <script>
+$('#resetinstructor').on('show.bs.modal', function (event) {
+    var button = $(event.relatedTarget);   // the clicked <a>
+    var userId = button.data('instructor-id');   // get user id
+
+    var form = $('#resetinstructor');
+
+    // Build URL using Django reverse pattern — base URL comes from Jinja
+    form.attr('action', "{% url 'adminapp:reset-instructor' 0 %}".replace("0", userId));
+});
+  </script>
+
+
+
+   <script>
+$('#resetstudent').on('show.bs.modal', function (event) {
+    var button = $(event.relatedTarget);   // the clicked <a>
+    var userId = button.data('student-id');   // get user id
+
+    var form = $('#resetstudent');
+
+    // Build URL using Django reverse pattern — base URL comes from Jinja
+    form.attr('action', "{% url 'adminapp:reset-student' 0 %}".replace("0", userId));
+});
+  </script>
+
+
+
+
+  </body>
+</html>
